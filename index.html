@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сюрприз</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comfortaa', sans-serif;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0f0f1f, #01010a);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.container {
+  position: relative;
+  text-align: center;
+  z-index: 10;
+  animation: fadeIn 2s ease forwards;
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #ff6ec7, #7873f5, #4ade80);
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 300%;
+  animation: gradientMove 6s infinite alternate;
+}
+
+h2 {
+  font-weight: 300;
+  font-size: 1.2em;
+  opacity: 0.8;
+}
+
+button {
+  margin-top: 40px;
+  padding: 12px 30px;
+  font-size: 1em;
+  border: 2px solid #fff;
+  border-radius: 30px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background: #fff;
+  color: #000;
+  transform: scale(1.05);
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 5s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0%; }
+  100% { background-position: 100%; }
+}
+
+.message {
+  position: absolute;
+  bottom: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2em;
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.message.show {
+  bottom: 50px;
+  opacity: 1;
+}
+
+.heart {
+  position: fixed;
+  font-size: 18px;
+  color: #ff6ec7;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <h1>✨ Добро пожаловать ✨</h1>
+  <h2>на нечто неожиданное...</h2>
+  <button id="btn">Нажми меня</button>
+</div>
+
+<div class="message" id="msg">💫 Сюрпризы случаются тогда, когда их не ждёшь 💫</div>
+
+<script>
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement('div');
+  star.classList.add('star');
+  star.style.width = star.style.height = Math.random() * 3 + 'px';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 5 + 's';
+  starsContainer.appendChild(star);
+}
+
+const btn = document.getElementById('btn');
+const msg = document.getElementById('msg');
+
+btn.addEventListener('click', () => {
+  msg.classList.toggle('show');
+  createHearts();
+});
+
+function createHearts() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+</script>
+</body>
+</html>
